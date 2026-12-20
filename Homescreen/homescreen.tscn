@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://djkbe7fcacyhb"]
+
+[ext_resource type="Theme" uid="uid://lxs2ia0vcr12" path="res://Homescreen/Theme/ButtonTheme.tres" id="1_8db8t"]
+[ext_resource type="Script" uid="uid://5u41cvcxnli4" path="res://Homescreen/start.gd" id="2_fyyjq"]
+[ext_resource type="Script" uid="uid://y0kjl5sbyfk3" path="res://Homescreen/highscores.gd" id="3_fyyjq"]
+[ext_resource type="Script" uid="uid://v4fg1q6nji11" path="res://Homescreen/settings.gd" id="4_02sjl"]
+
+[node name="Control" type="Control" unique_id=1471851828]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 224.0
+offset_top = -5.0
+offset_right = 224.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=158911586]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -178.0
+offset_top = -82.0
+offset_right = 250.75
+offset_bottom = 82.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 25
+
+[node name="Start" type="Button" parent="VBoxContainer" unique_id=41561893]
+layout_mode = 2
+theme = ExtResource("1_8db8t")
+text = "Start Game"
+script = ExtResource("2_fyyjq")
+
+[node name="Highscores" type="Button" parent="VBoxContainer" unique_id=695076520]
+layout_mode = 2
+theme = ExtResource("1_8db8t")
+text = "Highscores"
+script = ExtResource("3_fyyjq")
+
+[node name="Settings" type="Button" parent="VBoxContainer" unique_id=1557970243]
+layout_mode = 2
+theme = ExtResource("1_8db8t")
+text = "Settings"
+script = ExtResource("4_02sjl")
