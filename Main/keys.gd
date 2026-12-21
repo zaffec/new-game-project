@@ -2,7 +2,6 @@ extends Area2D
 
 
 @export var key_id = 0
-signal key_touched
 
 func _ready() -> void:
 	show()
@@ -10,4 +9,7 @@ func _ready() -> void:
 func _on_body_entered(body: Node2D) -> void:
 	print("key gotten", key_id)
 	if body is CharacterBody2D:
-		key_touched.emit(key_id)
+		GameManager.key_touched = key_id
+		var tween = create_tween()
+		tween.tween_property(self, "modulate", Color(1.0, 1.0, 1.0, 0.0), 0.2 )
+		tween.parallel().tween_property(self, "position", Vector2(0, -7), 0.2).as_relative().set_trans(Tween.TRANS_QUAD)
