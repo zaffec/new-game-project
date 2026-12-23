@@ -145,7 +145,10 @@ func _physics_process(delta: float) -> void:
 	else :
 		pass
 		
-	
+	if GameManager.mushroom_touched == true:
+		velocity.y = -400
+		GameManager.mushroom_touched = false
+
 	#if not is_on_floor() and shielding == false:
 		#$Sprite2D.play("Falling")
 	
@@ -164,7 +167,7 @@ func _physics_process(delta: float) -> void:
 	#stamina 
 	
 	if dash_active == false and double_jump_active == false and stamina < MAX_STAMINA: 
-		stamina += 1
+		stamina += 1.5
 	else:
 		pass
 	
@@ -179,7 +182,8 @@ func death():
 	await Transition.fade_completed
 	respawn()
 	Transition. fade_in()
-
+	
+	
 func respawn():
 	global_position = GameManager.respawn_pos
 	set_physics_process(true)

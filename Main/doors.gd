@@ -4,5 +4,7 @@ extends StaticBody2D
 
 func _process(delta: float) -> void:
 	if GameManager.key_touched == door_id:
-		hide()
+		var tween = create_tween()
+		tween.tween_property(self, "scale", Vector2(0.4,0.4), 0.2)
+		tween.parallel().tween_property(self, "modulate", Color(1.0, 1.0, 1.0, 0.0), 0.2)
 		$CollisionShape2D.set_deferred("disabled", true)

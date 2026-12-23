@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bfo74ijms6bhj"]
+
+[ext_resource type="Texture2D" uid="uid://yrt7b2r2v3sq" path="res://Main/Assets/BounceMushroom.png" id="1_3u5nh"]
+[ext_resource type="Script" uid="uid://dr01vvhelmj6p" path="res://Main/bounce_mushroom.gd" id="1_bbivl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6a6f0"]
+size = Vector2(14, 8)
+
+[node name="Area2D" type="Area2D" unique_id=487799619]
+script = ExtResource("1_bbivl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=787830550]
+shape = SubResource("RectangleShape2D_6a6f0")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=270542194]
+position = Vector2(0, -4)
+texture = ExtResource("1_3u5nh")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

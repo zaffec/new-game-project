@@ -19,8 +19,6 @@ config/icon="res://icon.svg"
 
 Transition="*uid://dfhq18rkqpllo"
 GameManager="*uid://dkh5m0r64midv"
-Keys="*uid://ibsv10mf061d"
-Checkpoints="*uid://bphrghmv8rm70"
 
 [display]
 

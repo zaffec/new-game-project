@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://uil4ap6gw7wp" path="res://Main/Checkpoints.tscn" id="16_6yo1i"]
 [ext_resource type="PackedScene" uid="uid://fg6k85kg5qyx" path="res://Main/Keys.tscn" id="17_lrfe7"]
 [ext_resource type="PackedScene" uid="uid://c67l4ecxf46tn" path="res://Main/Doors.tscn" id="18_r2ac1"]
+[ext_resource type="PackedScene" uid="uid://bfo74ijms6bhj" path="res://Main/BounceMushroom.tscn" id="19_d3r6l"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_74nun"]
 animations = [{
@@ -170,5 +171,8 @@ position = Vector2(155, 204)
 key_id = 1
 
 [node name="Door1" parent="." unique_id=1345185936 instance=ExtResource("18_r2ac1")]
-position = Vector2(213, 201)
+position = Vector2(281, 199)
 door_id = 1
+
+[node name="Mushroom1" parent="." unique_id=487799619 instance=ExtResource("19_d3r6l")]
+position = Vector2(176, 219)
