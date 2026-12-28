@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bbno7s3k8thrh"]
+
+[ext_resource type="Texture2D" uid="uid://bkigrsoe7vjqo" path="res://Main/Assets/Block.png" id="2_isuqw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6a6f0"]
+size = Vector2(16, 16)
+
+[node name="RigidBody2D" type="RigidBody2D" unique_id=1111509730 groups=["Crates"]]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1417958893]
+texture = ExtResource("2_isuqw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=335024838]
+shape = SubResource("RectangleShape2D_6a6f0")

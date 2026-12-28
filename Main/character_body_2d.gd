@@ -12,6 +12,7 @@ extends CharacterBody2D
 @onready var stamina_bar: ProgressBar = get_node("../CanvasLayer/StaminaBar")
 @onready var deadlytiles : TileMapLayer = $"../DeadlyTiles"
 
+
 #movement defining
 const SPEED = 150.0
 const JUMP_VELOCITY = -220.0
@@ -42,6 +43,11 @@ var can_dash = true
 var dash_active = false
 var dash_length = 0
 var dash_cooldown_timer = 0
+
+
+# Crates defining
+const MAX_CRATE_VELOCITY = 120
+const PUSH_FORCE = 20
 
 
 func _process(_delta: float) -> void:
@@ -160,6 +166,8 @@ func _physics_process(delta: float) -> void:
 		if collision.get_collider() == deadlytiles:
 			get_node("Camera2D").cam_shake()
 			death()
+		if collision.get_collider().is_in_group("Crates") and abs(collision.get_collider().get_linear_velocity().x) < MAX_CRATE_VELOCITY:
+			collision.get_collider().apply_central_impulse(collision.get_normal()*-PUSH_FORCE)
 		else:
 			pass
 	
